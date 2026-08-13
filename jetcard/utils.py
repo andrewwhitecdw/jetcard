@@ -30,7 +30,7 @@ def ip_address(interface):
             return None
         cmd = "ifconfig %s | grep -Eo 'inet (addr:)?([0-9]*\.){3}[0-9]*' | grep -Eo '([0-9]*\.){3}[0-9]*' | grep -v '127.0.0.1'" % interface
         return subprocess.check_output(cmd, shell=True).decode('ascii')[:-1]
-    except:
+    except Exception:
         return None
 
 
@@ -38,7 +38,7 @@ def network_interface_state(interface):
     try:
         with open('/sys/class/net/%s/operstate' % interface, 'r') as f:
             return f.read()
-    except:
+    except Exception:
         return 'down' # default to down
 
         
