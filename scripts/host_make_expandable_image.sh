@@ -1,6 +1,9 @@
 #!/bin/bash
 
-[ $# -eq 0 ] && { echo "Usage: $0 <device_name> <size> <image_name>"; exit 1; }
+if [ "$#" -ne 3 ]; then
+    echo "Usage: $0 <device_name> <size> <image_name>" >&2
+    exit 1
+fi
 
 sudo -v
 
