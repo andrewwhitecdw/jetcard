@@ -37,8 +37,8 @@ def ip_address(interface):
 def network_interface_state(interface):
     try:
         with open('/sys/class/net/%s/operstate' % interface, 'r') as f:
-            return f.read()
-    except:
+            return f.read().strip()
+    except Exception:
         return 'down' # default to down
 
         
