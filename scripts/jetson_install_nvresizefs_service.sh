@@ -4,7 +4,7 @@ sudo -v
 
 DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" >/dev/null 2>&1 && pwd )"
 echo ' '
-echo '> ${DIR} set to '${DIR}
+echo "> ${DIR} set to ${DIR}"
 
 sudo cp ${DIR}/archive/nvresizefs.sh /etc/systemd/nvresizefs.sh
 sudo cp ${DIR}/archive/system/nvresizefs.service /etc/systemd/system/nvresizefs.service
