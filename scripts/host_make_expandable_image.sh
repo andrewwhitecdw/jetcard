@@ -1,6 +1,6 @@
 #!/bin/bash
 
-[ $# -eq 0 ] && { echo "Usage: $0 <device_name> <size> <image_name>"; exit 1; }
+[ $# -ne 3 ] && { echo "Usage: $0 <device_name> <size> <image_name>"; exit 1; }
 
 sudo -v
 
