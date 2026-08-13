@@ -1,5 +1,4 @@
 import argparse
-import getpass
 import os
 
 STATS_SERVICE_TEMPLATE = """
@@ -21,7 +20,7 @@ STATS_SERVICE_NAME = 'jetcard_display'
 
 
 def get_stats_service():
-    return STATS_SERVICE_TEMPLATE % ("root", os.environ['HOME'])
+    return STATS_SERVICE_TEMPLATE % ("root", os.path.expanduser('~'))
 
 
 if __name__ == '__main__':
