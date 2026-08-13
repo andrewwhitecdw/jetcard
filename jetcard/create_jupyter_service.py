@@ -23,7 +23,8 @@ JUPYTER_SERVICE_NAME = 'jetcard_jupyter'
 
 
 def get_jupyter_service(working_directory):
-    assert(os.path.isdir(working_directory))
+    if not os.path.isdir(working_directory):
+        raise ValueError("working_directory is not a directory: %r" % working_directory)
     service_str = JUPYTER_SERVICE_TEMPLATE % (getpass.getuser(), working_directory)
     return service_str
 
