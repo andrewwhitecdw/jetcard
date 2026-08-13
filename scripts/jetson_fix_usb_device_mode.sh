@@ -4,8 +4,13 @@ DIR="/opt/nvidia/l4t-usb-device-mode/"
 
 sudo -v
 
-sudo cp $DIR/nv-l4t-usb-device-mode.sh $DIR/nv-l4t-usb-device-mode.sh.orig
-sudo cp $DIR/nv-l4t-usb-device-mode-stop.sh $DIR/nv-l4t-usb-device-mode-stop.sh.orig
+if [ ! -f "$DIR/nv-l4t-usb-device-mode.sh.orig" ]; then
+    sudo cp "$DIR/nv-l4t-usb-device-mode.sh" "$DIR/nv-l4t-usb-device-mode.sh.orig"
+fi
+
+if [ ! -f "$DIR/nv-l4t-usb-device-mode-stop.sh.orig" ]; then
+    sudo cp "$DIR/nv-l4t-usb-device-mode-stop.sh" "$DIR/nv-l4t-usb-device-mode-stop.sh.orig"
+fi
 
 echo "### Before"
 cat $DIR/nv-l4t-usb-device-mode.sh | grep dhcpd_.*=
